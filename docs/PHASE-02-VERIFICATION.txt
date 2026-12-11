@@ -1,0 +1,54 @@
+JARVIS Phase 2 verification
+Generated: 2026-12-11 21:16:18 UTC
+Host: Linux 4.19.191+ aarch64
+Node: v24.23.0  npm: 12.2.3
+
+== npm ci (dry run) ==
+
+up to date in 3s
+exit: 0
+
+== TypeScript ==
+npm run typecheck exit: 0
+
+== ESLint ==
+npm run lint exit: 0
+
+== Jest ==
+PASS __tests__/App.test.tsx
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+
+== Prettier ==
+All matched files use Prettier code style!
+
+== Metro production bundle ==
+npm run bundle:android exit: 0
+bundle: 1.7M
+
+== React Native autolinking ==
+reactNativeVersion: 0.89
+safe-area-context android sourceDir: /data/data/com.termux/files/home/jarvis/node_modules/react-native-safe-area-context/android
+
+== Gradle wrapper ==
+Gradle 9.4.1
+Launcher JVM:  21.0.13.1 (Termux 21.0.13.1)
+
+== CI workflow lint ==
+actionlint exit: 0
+
+== Android SDK package IDs ==
+FOUND   platforms;android-37.0
+FOUND   build-tools;37.0.0
+FOUND   ndk;28.2.13676358
+FOUND   cmake;3.22.1
+
+== Git state ==
+branch: main
+commits: 0
+remotes: 0
+
+== Not run in Termux ==
+Gradle :app:assembleDebug - requires the Android SDK/NDK; Android SDK native tools do not run under Termux.
+GitHub Actions CI - no remote repository and no authenticated GitHub CLI.
+Device install/launch - requires the APK from CI.
