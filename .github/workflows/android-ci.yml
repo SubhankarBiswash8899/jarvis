@@ -69,6 +69,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Google no longer publishes the legacy "tools" package. The action's
+          # default "tools platform-tools" install fails; install only the
+          # packages JARVIS needs in the explicit step below.
+          packages: ''
 
       - name: Install Android SDK packages
         run: |
