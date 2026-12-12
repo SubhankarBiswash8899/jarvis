@@ -6,7 +6,8 @@ import { ScreenHeader } from '../components/ScreenHeader';
 import { SectionCard } from '../components/SectionCard';
 import { StatusRow } from '../components/StatusRow';
 import { APP_INFO } from '../config/app';
-import { describeEngine, getEngineStatus } from '../native/engine';
+import { describeEngine } from '../native/engine';
+import { useEngineStatus } from '../native/useEngineStatus';
 import { useAppState } from '../state/AppState';
 import type { TabName } from '../navigation/types';
 
@@ -16,7 +17,7 @@ type HomeScreenProps = {
 
 export function HomeScreen({ onNavigate }: HomeScreenProps) {
   const { theme, messages } = useAppState();
-  const engine = getEngineStatus();
+  const { engine, check } = useEngineStatus();
 
   return (
     <ScrollView
@@ -87,6 +88,14 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
           onPress={() => onNavigate('models')}
           theme={theme}
           variant="secondary"
+        />
+        <ActionButton
+          accessibilityLabel="Check engine"
+          label={engine.checking ? 'Checking…' : 'Check engine'}
+          onPress={check}
+          theme={theme}
+          variant="secondary"
+          disabled={engine.checking}
         />
         <ActionButton
           accessibilityLabel="Open settings"

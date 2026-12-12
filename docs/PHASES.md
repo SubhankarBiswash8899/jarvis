@@ -8,7 +8,7 @@ commands pass on the development device and, where relevant, in CI.
 | 1 | Termux environment setup | Complete | `bash scripts/verify-env.sh` reports zero failures |
 | 2 | React Native project creation | Complete | Debug APK builds in CI and the shell launches on device |
 | 3 | JARVIS UI implementation | Complete | Home, Chat, Models, Settings, About, and Privacy render in light and dark themes |
-| 4 | llama.cpp integration | Implemented; CI/device gate pending | Native library builds for arm64 and links into the app |
+| 4 | llama.cpp native engine | Implemented; CI/device gate pending | Native library builds for arm64 and links into the app |
 | 5 | Local GGUF model loading | Not started | A quantized model loads from device storage and reports memory use |
 | 6 | Local chat and memory | Not started | Streaming chat works offline with persistent conversation history |
 | 7 | Voice assistant | Not started | STT, TTS, VAD, and continuous conversation work with permission handling |
@@ -71,18 +71,22 @@ See [PHASE-03-UI.md](PHASE-03-UI.md) and [PHASE-03-VERIFICATION.txt](PHASE-03-VE
 
 ## Phase 4 verification detail
 
-Passed locally:
+Passed locally (0.3.1 diagnostic build):
 
 - TypeScript, ESLint, and Prettier
-- Jest, 1 suite and 6 tests, with the engine absent and reported as `Not linked`
+- Jest, 1 suite and 7 tests, with the engine absent and reported as `Not checked`
 - Metro production bundle
 
 Pending CI and device:
 
-- NDK build of `libjarvisllama.so` for arm64
-- APK install and the llama.cpp version appearing in Home/Models
+- NDK build of `libjarvisllama.so` for arm64 (already proven in CI run `48933716092`)
+- APK install and the llama.cpp version appearing after an explicit engine check
 
-See [PHASE-04-ENGINE.md](PHASE-04-ENGINE.md) and [PHASE-04-VERIFICATION.txt](PHASE-04-VERIFICATION.txt).
+The 0.3.0 build installed but exited during launch. 0.3.1 removes every native
+call from the startup path, defers the engine check to a button, and mirrors a
+crash-safe diagnostic trail to `Download/jarvis-diag.txt`. See
+[PHASE-04-ENGINE.md](PHASE-04-ENGINE.md) and
+[PHASE-04-VERIFICATION.txt](PHASE-04-VERIFICATION.txt).
 
 ## Rules applied to every phase
 

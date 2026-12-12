@@ -1,17 +1,18 @@
 package com.jarvis.assistant;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
+import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
+import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.module.annotations.ReactModule;
 
 /**
  * TurboModule that exposes the linked llama.cpp engine to JavaScript.
  *
- * The version string is queried lazily. A missing native library or an
- * unexpected JNI failure degrades to an empty string instead of crashing the
- * application shell.
+ * The call is asynchronous so engine loading can never block or crash the
+ * JavaScript startup path. A missing native library or an unexpected JNI
+ * failure rejects the promise instead of terminating the process.
  */
 @ReactModule(name = NativeLlamaModule.NAME)
 public class NativeLlamaModule extends NativeLlamaSpec {
@@ -19,6 +20,7 @@ public class NativeLlamaModule extends NativeLlamaSpec {
 
     public NativeLlamaModule(ReactApplicationContext reactContext) {
         super(reactContext);
+        Diag.log("engine:module:ctor");
     }
 
     @Override
@@ -28,12 +30,17 @@ public class NativeLlamaModule extends NativeLlamaSpec {
     }
 
     @Override
-    @Nullable
-    public String getEngineVersion() {
+    @ReactMethod
+    public void getEngineVersion(Promise promise) {
+        Diag.log("engine:module:call");
+
         try {
-            return LlamaBridge.nativeVersion();
+            String version = LlamaBridge.version();
+            Diag.log("engine:module:resolved " + version);
+            promise.resolve(version);
         } catch (Throwable error) {
-            return "";
+            Diag.log("engine:module:rejected " + error);
+            promise.reject("E_ENGINE_UNAVAILABLE", "llama.cpp engine is not available", error);
         }
     }
 }

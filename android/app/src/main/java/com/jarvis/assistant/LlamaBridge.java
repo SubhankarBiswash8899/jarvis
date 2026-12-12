@@ -5,17 +5,46 @@ import androidx.annotation.NonNull;
 /**
  * Thin JNI surface over the vendored llama.cpp build.
  *
- * Model loading, context creation, and token generation belong to Phase 5/6.
- * Phase 4 verifies that the native engine compiles for arm64, links into the
- * APK, and can be called from JavaScript.
+ * The library is loaded defensively: a missing or incompatible library is
+ * reported as a string instead of terminating the process. Model loading,
+ * context creation, and token generation belong to Phase 5/6.
  */
 public final class LlamaBridge {
+    private static final boolean LOADED;
+    private static final String LOAD_ERROR;
+
     static {
-        System.loadLibrary("jarvisllama");
+        boolean loaded = false;
+        String error = "";
+
+        try {
+            Diag.log("engine:load:start");
+            System.loadLibrary("jarvisllama");
+            loaded = true;
+            Diag.log("engine:load:ok");
+        } catch (Throwable failure) {
+            error = String.valueOf(failure);
+            Diag.log("engine:load:failed " + error);
+        }
+
+        LOADED = loaded;
+        LOAD_ERROR = error;
     }
 
     private LlamaBridge() {}
 
     @NonNull
-    public static native String nativeVersion();
+    public static String version() {
+        if (!LOADED) {
+            return "unavailable (" + LOAD_ERROR + ")";
+        }
+
+        Diag.log("engine:jni:call");
+        String version = nativeVersion();
+        Diag.log("engine:jni:ok " + version);
+        return version;
+    }
+
+    @NonNull
+    private static native String nativeVersion();
 }

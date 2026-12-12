@@ -65,7 +65,7 @@ Environment report: [docs/PHASE-01-VERIFICATION.txt](docs/PHASE-01-VERIFICATION.
 | --- | --- |
 | Display name | JARVIS |
 | Application ID | `com.jarvis.assistant` |
-| Version | 0.3.0 (versionCode 3) |
+| Version | 0.3.1 (versionCode 4) |
 | React Native | 0.89.0 |
 | Architecture | New Architecture, Hermes |
 | ABI | `arm64-v8a` only |

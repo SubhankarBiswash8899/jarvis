@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { ActionButton } from '../components/ActionButton';
+import { DiagnosticsCard } from '../components/DiagnosticsCard';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { SectionCard } from '../components/SectionCard';
 import { APP_INFO } from '../config/app';
@@ -154,6 +155,8 @@ export function SettingsScreen({ onOpenSecondary }: SettingsScreenProps) {
           theme={theme}
         />
       </SectionCard>
+
+      <DiagnosticsCard theme={theme} />
 
       <Text style={[styles.footer, { color: theme.muted }]}>
         {APP_INFO.name} {APP_INFO.version} ({APP_INFO.versionCode}) ·{' '}

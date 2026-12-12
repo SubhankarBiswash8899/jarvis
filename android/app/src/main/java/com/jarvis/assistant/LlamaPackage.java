@@ -16,10 +16,15 @@ import java.util.Map;
  * MainApplication because it lives in the application module itself.
  */
 public class LlamaPackage extends BaseReactPackage {
+    public LlamaPackage() {
+        Diag.log("pkg:llama:ctor");
+    }
+
     @Nullable
     @Override
     public NativeModule getModule(String name, ReactApplicationContext reactContext) {
         if (NativeLlamaModule.NAME.equals(name)) {
+            Diag.log("pkg:llama:getModule");
             return new NativeLlamaModule(reactContext);
         }
         return null;

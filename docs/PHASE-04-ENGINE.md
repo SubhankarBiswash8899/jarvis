@@ -12,7 +12,35 @@ messages.
 
 ## Status
 
-**Implemented. Awaiting the CI build and the on-device gate.**
+**0.3.0 linked the engine but exited during launch. 0.3.1 is the crash-safe
+diagnostic build; the device gate is open.**
+
+## Launch crash incident (0.3.0)
+
+The 0.3.0 standalone APK installed (hash matched) but the process exited
+immediately when opened. Evidence gathering was limited: Android 13 blocks
+`logcat`, `dumpsys`, and `run-as` for Termux on this device.
+
+Verified independently on the device:
+
+- The native libraries from the APK load in Termux via `ctypes`; `llama_version()`
+  returns `1.1.1-dev`. The engine and its dependencies are not corrupt.
+- The installed APK hash equals the released artifact.
+
+Most likely cause: native work on the startup path. 0.3.1 removes every native
+touch from launch:
+
+| 0.3.0 | 0.3.1 |
+| --- | --- |
+| `TurboModuleRegistry.get` ran while the JS bundle was evaluated | lookup is lazy and wrapped in `try/catch` inside `getNativeLlama()` |
+| synchronous JNI method | asynchronous `Promise` method |
+| engine called automatically from `useEffect` on Home/Models | explicit **Check engine** button |
+| no crash evidence on device | every step mirrored to `Download/jarvis-diag.txt` |
+| no JS error surface | global JS handler, render error boundary, native uncaught handler |
+
+The diagnostic trail is written with MediaStore, so it needs no storage
+permission and survives a native crash. Settings → **DIAGNOSTICS** shows the same
+log and can re-export it.
 
 ## How the engine is built
 
@@ -52,9 +80,13 @@ does not mean inference is available: no model is loaded yet.
 
 ## UI behaviour
 
-- Home: `Local inference` shows `llama.cpp <version>` when linked, otherwise
-  `Not linked`.
+- Home: `Local inference` shows `llama.cpp <version>` after a successful check,
+  `Not checked` before it, and `Not linked` with a reason when the bridge fails.
+- Home and Models expose a **Check engine** action. The check is manual in this
+  diagnostic build so a native failure cannot block app launch.
 - Models: the `llama.cpp` status row shows the same truthful value.
+- Settings → **DIAGNOSTICS** shows the engine result, the startup log, and an
+  export action.
 - Chat: still shows the honest notice that a model is not connected. No reply is
   fabricated.
 

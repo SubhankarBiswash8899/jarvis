@@ -10,7 +10,8 @@ import {
   type ModelProfile,
 } from '../data/models';
 import { useAppState } from '../state/AppState';
-import { describeEngine, getEngineStatus } from '../native/engine';
+import { describeEngine } from '../native/engine';
+import { useEngineStatus } from '../native/useEngineStatus';
 import type { Theme } from '../theme/colors';
 
 type ModelCardProps = {
@@ -80,7 +81,7 @@ function ModelCard({ profile, selected, theme, onSelect }: ModelCardProps) {
 
 export function ModelsScreen() {
   const { theme, selectedModelId, selectModel } = useAppState();
-  const engine = getEngineStatus();
+  const { engine, check } = useEngineStatus();
   const selectedProfile = MODEL_PROFILES.find(
     profile => profile.id === selectedModelId,
   );
@@ -103,6 +104,15 @@ export function ModelsScreen() {
           value={describeEngine(engine)}
           tone={engine.linked ? 'positive' : 'muted'}
           theme={theme}
+        />
+        <ActionButton
+          accessibilityLabel="Check engine"
+          disabled={engine.checking}
+          label={engine.checking ? 'Checking…' : 'Check engine'}
+          onPress={check}
+          theme={theme}
+          variant="secondary"
+          style={styles.checkButton}
         />
         <StatusRow
           label="Selected profile"
@@ -202,6 +212,10 @@ const styles = StyleSheet.create({
     fontSize: 8,
     fontWeight: '700',
     letterSpacing: 0.8,
+  },
+  checkButton: {
+    marginBottom: 4,
+    marginTop: 10,
   },
   modelDescription: {
     fontSize: 12,

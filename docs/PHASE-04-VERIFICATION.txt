@@ -1,0 +1,64 @@
+JARVIS Phase 4 - verification record
+=====================================
+
+Local checks (Termux, 0.3.1 diagnostic build)
+---------------------------------------------
+Date: 2026-12-12
+npm run typecheck                         PASS
+npm run lint                              PASS
+npx prettier --check App.tsx index.js src __tests__   PASS
+npm test -- --runInBand                   7 tests, 1 suite, PASS
+npm run bundle:android                    PASS (build/index.android.bundle)
+
+Codegen verification
+--------------------
+node node_modules/react-native/scripts/generate-codegen-artifacts.js
+  --path . --outputPath <tmp> --targetPlatform android
+Result: generated NativeLlamaSpec with
+  public abstract void getEngineVersion(Promise promise);
+CI Gradle codegen places the same class in com.jarvis.assistant.
+
+Previous CI build (0.3.0, run 48933716092)
+------------------------------------------
+JavaScript checks                         success
+Android debug APK (arm64)                 success
+Standalone release APK (test signing)     success
+
+Release asset inspected:
+  lib/arm64-v8a/libjarvisllama.so         4,328 bytes
+  lib/arm64-v8a/libllama.so               4,343,744 bytes
+  lib/arm64-v8a/libggml.so                56,000 bytes
+  lib/arm64-v8a/libggml-base.so           700,224 bytes
+  lib/arm64-v8a/libggml-cpu.so            808,272 bytes
+  JNI export: Java_com_jarvis_assistant_LlamaBridge_nativeVersion
+  NEEDED: libllama, libggml*, libc++_shared, libandroid, liblog, libm, libc, libdl
+  APK sha256: f1b1d185b7c3e3fb95a411404fee6ba40775317dbbbc6126b463703ee8533644
+
+Native library sanity check on device (Termux, same APK)
+--------------------------------------------------------
+ctypes.CDLL(libllama.so).llama_version()  -> "1.1.1-dev"
+ctypes.CDLL(libjarvisllama.so)            -> loaded
+
+0.3.0 launch failure
+--------------------
+Symptom: app installed (hash matched release) but the process exited on open.
+Evidence unavailable: logcat, dumpsys, and run-as are blocked for Termux on
+this Android 13 device.
+
+0.3.1 mitigations and instrumentation
+-------------------------------------
+- Lazy, try/catch TurboModule lookup; no native access during bundle eval.
+- Asynchronous getEngineVersion(Promise) instead of a synchronous JNI method.
+- Engine check moved from useEffect to explicit Check engine buttons.
+- Diag.java appends to internal files and mirrors to Download/jarvis-diag.txt
+  through MediaStore (no storage permission), synchronously on every log line.
+- Native uncaught-exception handler in MainApplication.
+- JS global error handler in index.js.
+- Render error boundary in App.tsx.
+- Settings -> DIAGNOSTICS: check engine, refresh log, export log.
+
+Pending
+-------
+CI build of 0.3.1, install on CPH2293, app launch, and one deliberate engine
+check. Expected DIAGNOSTICS output after a successful check:
+  llama.cpp 1.1.1-dev

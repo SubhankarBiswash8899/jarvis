@@ -14,8 +14,8 @@ function findByLabel(renderer: Renderer, label: string) {
 }
 
 async function press(renderer: Renderer, label: string) {
-  await act(() => {
-    findByLabel(renderer, label).props.onPress();
+  await act(async () => {
+    await findByLabel(renderer, label).props.onPress();
   });
 }
 
@@ -53,7 +53,7 @@ async function renderApp(): Promise<Renderer> {
   return renderer;
 }
 
-describe('JARVIS Phase 3 interface', () => {
+describe('JARVIS Phase 4 interface', () => {
   let renderer: Renderer;
 
   afterEach(async () => {
@@ -119,7 +119,16 @@ describe('JARVIS Phase 3 interface', () => {
     const output = renderedText(renderer);
     expect(output).toContain('Selected profile');
     expect(output).toContain('NOT INSTALLED');
-    expect(output).toContain('Not linked');
+    expect(output).toContain('Not checked');
+  });
+
+  test('reports the engine as unavailable without crashing', async () => {
+    renderer = await renderApp();
+
+    await press(renderer, 'Settings tab');
+    await press(renderer, 'Check engine');
+
+    expect(renderedText(renderer)).toContain('Native engine unavailable');
   });
 
   test('switches theme preference and shows the selected state', async () => {

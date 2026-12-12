@@ -4,8 +4,8 @@
 
 export const APP_INFO = {
   name: 'JARVIS',
-  version: '0.3.0',
-  versionCode: 3,
+  version: '0.3.1',
+  versionCode: 4,
   phase: 4,
   totalPhases: 13,
   applicationId: 'com.jarvis.assistant',
