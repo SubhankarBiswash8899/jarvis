@@ -24,6 +24,11 @@ export type Theme = {
   muted: string;
   border: string;
   panel: string;
+  panelStrong: string;
+  onAccent: string;
+  success: string;
+  warning: string;
+  danger: string;
 };
 
 const lightTheme: Theme = {
@@ -36,6 +41,11 @@ const lightTheme: Theme = {
   muted: 'rgba(48, 75, 142, 0.66)',
   border: 'rgba(48, 75, 142, 0.18)',
   panel: 'rgba(48, 75, 142, 0.05)',
+  panelStrong: 'rgba(48, 75, 142, 0.1)',
+  onAccent: palette.primaryDark,
+  success: palette.secondary,
+  warning: 'rgba(70, 136, 189, 0.82)',
+  danger: palette.primaryDark,
 };
 
 const darkTheme: Theme = {
@@ -48,8 +58,23 @@ const darkTheme: Theme = {
   muted: 'rgba(240, 239, 224, 0.68)',
   border: 'rgba(131, 215, 234, 0.26)',
   panel: 'rgba(240, 239, 224, 0.06)',
+  panelStrong: 'rgba(240, 239, 224, 0.12)',
+  onAccent: palette.primaryDark,
+  success: palette.accent,
+  warning: 'rgba(131, 215, 234, 0.82)',
+  danger: palette.background,
 };
 
 export function getTheme(mode: string | null | undefined): Theme {
   return mode === 'dark' ? darkTheme : lightTheme;
+}
+
+export function resolveThemeMode(
+  preference: 'system' | ThemeMode,
+  systemMode: string | null | undefined,
+): ThemeMode {
+  if (preference === 'system') {
+    return systemMode === 'dark' ? 'dark' : 'light';
+  }
+  return preference;
 }

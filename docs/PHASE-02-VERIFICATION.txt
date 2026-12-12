@@ -45,10 +45,26 @@ FOUND   cmake;3.22.1
 
 == Git state ==
 branch: main
-commits: 0
-remotes: 0
+commits: 3
+remotes: origin (https://github.com/SubhankarBiswash8899/jarvis.git)
 
-== Not run in Termux ==
-Gradle :app:assembleDebug - requires the Android SDK/NDK; Android SDK native tools do not run under Termux.
-GitHub Actions CI - no remote repository and no authenticated GitHub CLI.
-Device install/launch - requires the APK from CI.
+== GitHub Actions (run 48882680169) ==
+JavaScript checks: success
+Android debug APK (arm64): success
+Standalone release APK (debug-signed test build): success
+Artifacts: jarvis-debug-apk, jarvis-release-test-apk
+
+== Release ==
+tag: v0.1.0-phase2
+url: https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.1.0-phase2
+asset: jarvis-0.1.0-phase2-standalone.apk (18,535,248 bytes)
+sha256: c3898fd1dcf9fe3c67bd594f271ea5c802eac6a61e52d347f039d837332baf1f
+
+== Device gate (CPH2293, Android 13 / API 33, arm64-v8a) ==
+Install source: release standalone APK, no Metro server
+Installed base.apk sha256: c3898fd1dcf9fe3c67bd594f271ea5c802eac6a61e52d347f039d837332baf1f
+Result: package com.jarvis.assistant installs, launches, and renders the branded shell.
+
+== Environment limits ==
+Gradle :app:assembleDebug does not run in Termux because Android SDK native tools require glibc/x86_64.
+CI produces the APKs; the device installs the standalone release build.

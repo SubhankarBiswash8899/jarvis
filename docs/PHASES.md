@@ -6,8 +6,8 @@ commands pass on the development device and, where relevant, in CI.
 | Phase | Objective | Status | Exit gate |
 | --- | --- | --- | --- |
 | 1 | Termux environment setup | Complete | `bash scripts/verify-env.sh` reports zero failures |
-| 2 | React Native project creation | Implemented; CI/device gate pending | Debug APK builds in CI and the shell launches on device |
-| 3 | JARVIS UI implementation | Not started | All five screens render in light and dark themes |
+| 2 | React Native project creation | Complete | Debug APK builds in CI and the shell launches on device |
+| 3 | JARVIS UI implementation | Implemented; device gate pending | Home, Chat, Models, Settings, About, and Privacy render in light and dark themes |
 | 4 | llama.cpp integration | Not started | Native library builds for arm64 and links into the app |
 | 5 | Local GGUF model loading | Not started | A quantized model loads from device storage and reports memory use |
 | 6 | Local chat and memory | Not started | Streaming chat works offline with persistent conversation history |
@@ -33,14 +33,36 @@ Passed locally:
 - GitHub Actions workflow linting with `actionlint`
 - Android SDK package ID verification against Google's repository
 
-Pending because the workspace has no Android SDK and no GitHub remote:
+CI and device gate passed:
 
-- Gradle `:app:assembleDebug`
-- CI artifact production
-- Installation and launch on the Android device
+- GitHub Actions run `48882680169`: JavaScript checks and the arm64 Android job both succeeded.
+- Both the debug APK and a standalone release APK (debug-signed test build) were produced.
+- The standalone APK (`jarvis-0.1.0-phase2-standalone.apk`, 18,535,248 bytes) installed on the
+  CPH2293 device. The installed package hash matches the released file exactly:
+  `c3898fd1dcf9fe3c67bd594f271ea5c802eac6a61e52d347f039d837332baf1f`.
+- The branded JARVIS launch shell opens and renders.
 
-See [PHASE-02-PROJECT-SETUP.md](PHASE-02-PROJECT-SETUP.md) for the exact completion steps and
+Release: https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.1.0-phase2
+
+See [PHASE-02-PROJECT-SETUP.md](PHASE-02-PROJECT-SETUP.md) for the project setup and
 [PHASE-02-VERIFICATION.txt](PHASE-02-VERIFICATION.txt) for the raw local command evidence.
+
+## Phase 3 verification detail
+
+Passed locally:
+
+- TypeScript, ESLint, and Prettier
+- Jest, 1 suite and 6 tests: home shell, tab navigation, chat transcript, model selection, theme
+  switch, About/Privacy navigation
+- Metro production bundle
+- Renderer coverage for Home, Chat, Models, Settings, About, and Privacy
+
+Pending because the Phase 2 device gate is still open:
+
+- Rendering the interface on the CPH2293 screen
+- Safe-area, font-scale, and keyboard behaviour on device
+
+See [PHASE-03-UI.md](PHASE-03-UI.md) and [PHASE-03-VERIFICATION.txt](PHASE-03-VERIFICATION.txt).
 
 ## Rules applied to every phase
 

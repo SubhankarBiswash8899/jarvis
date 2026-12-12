@@ -1,23 +1,35 @@
 /**
  * JARVIS application root.
  *
- * Phase 2 provides the themed launch shell. Phase 3 introduces navigation and
- * the production screens. No simulated assistant features are present here.
+ * The Phase 3 interface provides navigation, the live shell status, the
+ * conversation layout, the model manager, settings, and privacy pages. No
+ * assistant capability is simulated: inference, voice, and device actions
+ * report their real connection state.
  */
 
 import React from 'react';
-import { StatusBar, useColorScheme } from 'react-native';
+import { StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { BootstrapScreen } from './src/screens/BootstrapScreen';
-import { getTheme } from './src/theme/colors';
+import { RootNavigator } from './src/navigation/RootNavigator';
+import { AppStateProvider, useAppState } from './src/state/AppState';
 
-function App() {
-  const theme = getTheme(useColorScheme());
+function ThemedApplication() {
+  const { theme } = useAppState();
 
   return (
-    <SafeAreaProvider>
+    <>
       <StatusBar barStyle={theme.isDark ? 'light-content' : 'dark-content'} />
-      <BootstrapScreen theme={theme} />
+      <RootNavigator />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <SafeAreaProvider>
+      <AppStateProvider>
+        <ThemedApplication />
+      </AppStateProvider>
     </SafeAreaProvider>
   );
 }

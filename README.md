@@ -4,13 +4,18 @@ JARVIS is an offline-first personal AI assistant for Android. The target design 
 GGUF model through llama.cpp, on-device speech recognition and synthesis, permission-based Android
 automation, and an optional floating assistant orb.
 
-**Current status: Phase 2 shell implemented and locally verified. The Android APK compile and
-on-device launch are pending a GitHub push because this workspace has no remote repository or Android
-SDK.**
+**Current status: Phase 2 complete and installed on the CPH2293 device. Phase 3 interface is
+implemented and locally verified; its on-device gate is next. The local AI engine (llama.cpp) begins
+in Phase 4, so conversation replies are intentionally not generated yet.**
 
-The repository now contains a real React Native 0.89 TypeScript Android application, not a static mock.
-The AI engine, voice stack, background services, accessibility actions, and floating assistant are
-implemented in later phases and are not present yet.
+The repository contains a real React Native 0.89 TypeScript Android application, not a static mock.
+The interface now includes Home, Chat, Models, Settings, About, and Privacy screens with tab
+navigation, light and dark themes, session state, and honest subsystem status. The AI engine, voice
+stack, background services, accessibility actions, and floating assistant are implemented in later
+phases and are not present yet.
+
+Phase 2 APK (installs and opens without Metro):
+[releases/tag/v0.1.0-phase2](https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.1.0-phase2).
 
 ## Local verification
 
@@ -20,7 +25,7 @@ Run on the development device:
 | --- | --- |
 | TypeScript (`tsc --noEmit`) | Pass |
 | ESLint | Pass |
-| Jest launch test | Pass |
+| Jest launch and navigation tests | Pass (6 tests) |
 | Metro production bundle | Pass (1.7 MB) |
 | React Native autolinking config | Pass |
 | Gradle wrapper | 9.4.1 verified |
@@ -28,8 +33,8 @@ Run on the development device:
 | Environment verification | 22 passed, 0 failed |
 
 Not yet run: Gradle `assembleDebug` and device launch. Termux has no Android SDK, and the workflow
-requires the repository to be pushed to GitHub first. Phase 2 is therefore **not marked complete** until
-the CI artifact is built and installed.
+requires the repository to be pushed to GitHub first. Phase 2 and Phase 3 are therefore **not marked
+complete** until the CI artifact is built and the interface is verified on device.
 
 ## Verified development environment
 
@@ -59,17 +64,18 @@ Environment report: [docs/PHASE-01-VERIFICATION.txt](docs/PHASE-01-VERIFICATION.
 | --- | --- |
 | Display name | JARVIS |
 | Application ID | `com.jarvis.assistant` |
-| Version | 0.1.0 (versionCode 1) |
+| Version | 0.2.0 (versionCode 2) |
 | React Native | 0.89.0 |
 | Architecture | New Architecture, Hermes |
 | ABI | `arm64-v8a` only |
 | minSdk | 26 (Android 8.0) |
 | compileSdk / targetSdk | 37 |
-| UI | Brand-themed launch shell, light and dark |
+| UI | Home, Chat, Models, Settings, About, Privacy; light and dark |
 
-The Phase 2 shell displays real runtime information and the honest connection state of each subsystem.
-It contains no simulated chat, fake voice button, or placeholder device-control toggle. Phase 3 replaces
-it with the complete JARVIS interface.
+The interface reports real runtime information and the honest connection state of each subsystem. It
+contains no simulated chat replies, fake voice button, or placeholder device-control toggle. A sent
+message is stored with a labelled system notice until local inference is connected. Model selection is
+stored as a preference but remains marked `NOT INSTALLED`.
 
 ## Commands
 
@@ -111,8 +117,8 @@ debug APK for arm64 with JDK 17.
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Termux environment setup | Complete |
-| 2 | React Native project creation and Android shell | Implemented; CI/device gate pending |
-| 3 | JARVIS UI implementation | Not started |
+| 2 | React Native project creation and Android shell | Complete |
+| 3 | JARVIS UI implementation | Implemented; device gate pending |
 | 4 | llama.cpp integration | Not started |
 | 5 | Local GGUF model loading | Not started |
 | 6 | Local chat and memory | Not started |
@@ -133,19 +139,22 @@ JARVIS/
   .github/workflows/       CI Android build
   android/                 Native Android shell
   src/
-    screens/               Phase 2 launch shell
+    components/            Orb, action button, section card, status row, header
+    config/                Application metadata
+    data/                  Local GGUF model profiles
+    navigation/            Tab and secondary navigation
+    screens/               Home, Chat, Models, Settings, About, Privacy
+    state/                 Typed application state
     theme/                 Brand palette and themes
   __tests__/               Jest tests
   docs/                    Phase documentation
   scripts/                 Termux setup and verification
-  assets/                  Added in Phase 3
-  models/                  Runtime metadata only; GGUF files are never committed
   package.json
   README.md
 ```
 
-The full AI, voice, action, database, and permission folders arrive in the phases that implement them.
-Empty directories are not created ahead of time.
+The full AI, voice, action, database, asset, and permission folders arrive in the phases that
+implement them. Empty directories are not created ahead of time.
 
 ## Documentation
 
@@ -153,6 +162,8 @@ Empty directories are not created ahead of time.
 - [Phase 1 verification report](docs/PHASE-01-VERIFICATION.txt)
 - [Phase 2 project setup](docs/PHASE-02-PROJECT-SETUP.md)
 - [Phase 2 verification report](docs/PHASE-02-VERIFICATION.txt)
+- [Phase 3 interface](docs/PHASE-03-UI.md)
+- [Phase 3 verification report](docs/PHASE-03-VERIFICATION.txt)
 - [Phase roadmap](docs/PHASES.md)
 
 ## Safety and privacy commitments
