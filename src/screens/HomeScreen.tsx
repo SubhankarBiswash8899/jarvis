@@ -6,6 +6,7 @@ import { ScreenHeader } from '../components/ScreenHeader';
 import { SectionCard } from '../components/SectionCard';
 import { StatusRow } from '../components/StatusRow';
 import { APP_INFO } from '../config/app';
+import { describeEngine, getEngineStatus } from '../native/engine';
 import { useAppState } from '../state/AppState';
 import type { TabName } from '../navigation/types';
 
@@ -15,6 +16,7 @@ type HomeScreenProps = {
 
 export function HomeScreen({ onNavigate }: HomeScreenProps) {
   const { theme, messages } = useAppState();
+  const engine = getEngineStatus();
 
   return (
     <ScrollView
@@ -45,8 +47,8 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
         />
         <StatusRow
           label="Local inference"
-          value="Not connected"
-          tone="muted"
+          value={describeEngine(engine)}
+          tone={engine.linked ? 'positive' : 'muted'}
           theme={theme}
         />
         <StatusRow

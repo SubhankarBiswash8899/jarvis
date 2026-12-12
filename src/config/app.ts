@@ -4,9 +4,9 @@
 
 export const APP_INFO = {
   name: 'JARVIS',
-  version: '0.2.0',
-  versionCode: 2,
-  phase: 3,
+  version: '0.3.0',
+  versionCode: 3,
+  phase: 4,
   totalPhases: 13,
   applicationId: 'com.jarvis.assistant',
   runtime: 'React Native 0.89 / Hermes / New Architecture',

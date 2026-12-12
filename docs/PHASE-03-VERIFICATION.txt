@@ -41,3 +41,19 @@ Light theme, dark theme, system preference
 Tab navigation, secondary navigation, back navigation
 Session transcript with honest system notice
 Model profile selection without false installation state
+
+== GitHub Actions (run 48932104990) ==
+JavaScript checks: success
+Android debug APK (arm64): success
+Standalone release APK (debug-signed test build): success
+
+== Release ==
+tag: v0.2.0-phase3
+url: https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.2.0-phase3
+asset: jarvis-0.2.0-phase3-standalone.apk (18,562,836 bytes)
+sha256: 19b0bd3475fabdde72b40313387b6bd501e05a709d8a6f351a840592dea8dd00
+
+== Device gate (CPH2293, Android 13 / API 33, arm64-v8a) ==
+Install source: release standalone APK, no Metro server
+Installed base.apk sha256: 19b0bd3475fabdde72b40313387b6bd501e05a709d8a6f351a840592dea8dd00
+Result: tabs, Home, Chat, Models, Settings, About, and Privacy render; themes and navigation work.

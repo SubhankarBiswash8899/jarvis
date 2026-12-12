@@ -10,6 +10,7 @@ import {
   type ModelProfile,
 } from '../data/models';
 import { useAppState } from '../state/AppState';
+import { describeEngine, getEngineStatus } from '../native/engine';
 import type { Theme } from '../theme/colors';
 
 type ModelCardProps = {
@@ -79,6 +80,7 @@ function ModelCard({ profile, selected, theme, onSelect }: ModelCardProps) {
 
 export function ModelsScreen() {
   const { theme, selectedModelId, selectModel } = useAppState();
+  const engine = getEngineStatus();
   const selectedProfile = MODEL_PROFILES.find(
     profile => profile.id === selectedModelId,
   );
@@ -98,8 +100,8 @@ export function ModelsScreen() {
       <SectionCard title="ENGINE" theme={theme}>
         <StatusRow
           label="llama.cpp"
-          value="Not connected"
-          tone="muted"
+          value={describeEngine(engine)}
+          tone={engine.linked ? 'positive' : 'muted'}
           theme={theme}
         />
         <StatusRow

@@ -4,18 +4,19 @@ JARVIS is an offline-first personal AI assistant for Android. The target design 
 GGUF model through llama.cpp, on-device speech recognition and synthesis, permission-based Android
 automation, and an optional floating assistant orb.
 
-**Current status: Phase 2 complete and installed on the CPH2293 device. Phase 3 interface is
-implemented and locally verified; its on-device gate is next. The local AI engine (llama.cpp) begins
-in Phase 4, so conversation replies are intentionally not generated yet.**
+**Current status: Phase 3 complete and installed on the CPH2293 device. Phase 4 links the real
+llama.cpp engine into the app; its CI and device gate is next. Model loading starts in Phase 5, so
+Chat still does not generate replies.**
 
 The repository contains a real React Native 0.89 TypeScript Android application, not a static mock.
-The interface now includes Home, Chat, Models, Settings, About, and Privacy screens with tab
-navigation, light and dark themes, session state, and honest subsystem status. The AI engine, voice
-stack, background services, accessibility actions, and floating assistant are implemented in later
-phases and are not present yet.
+The interface includes Home, Chat, Models, Settings, About, and Privacy screens with tab navigation,
+light and dark themes, session state, and honest subsystem status. The AI engine is compiled from
+pinned llama.cpp source for arm64; model loading, voice, background services, accessibility actions,
+and the floating assistant arrive in later phases.
 
-Phase 2 APK (installs and opens without Metro):
-[releases/tag/v0.1.0-phase2](https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.1.0-phase2).
+Releases:
+[v0.2.0-phase3](https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.2.0-phase3),
+[v0.1.0-phase2](https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.1.0-phase2).
 
 ## Local verification
 
@@ -64,7 +65,7 @@ Environment report: [docs/PHASE-01-VERIFICATION.txt](docs/PHASE-01-VERIFICATION.
 | --- | --- |
 | Display name | JARVIS |
 | Application ID | `com.jarvis.assistant` |
-| Version | 0.2.0 (versionCode 2) |
+| Version | 0.3.0 (versionCode 3) |
 | React Native | 0.89.0 |
 | Architecture | New Architecture, Hermes |
 | ABI | `arm64-v8a` only |
@@ -118,8 +119,8 @@ debug APK for arm64 with JDK 17.
 | --- | --- | --- |
 | 1 | Termux environment setup | Complete |
 | 2 | React Native project creation and Android shell | Complete |
-| 3 | JARVIS UI implementation | Implemented; device gate pending |
-| 4 | llama.cpp integration | Not started |
+| 3 | JARVIS UI implementation | Complete |
+| 4 | llama.cpp native engine | Implemented; CI/device gate pending |
 | 5 | Local GGUF model loading | Not started |
 | 6 | Local chat and memory | Not started |
 | 7 | Voice assistant | Not started |

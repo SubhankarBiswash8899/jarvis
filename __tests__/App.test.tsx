@@ -74,7 +74,7 @@ describe('JARVIS Phase 3 interface', () => {
     expect(output).toContain('Not connected');
     expect(output).toContain('Cloud uploads');
     expect(output).toContain('Disabled');
-    expect(output).toContain('PHASE 3 OF 13');
+    expect(output).toContain('PHASE 4 OF 13');
   });
 
   test('navigates across every tab', async () => {
@@ -119,7 +119,7 @@ describe('JARVIS Phase 3 interface', () => {
     const output = renderedText(renderer);
     expect(output).toContain('Selected profile');
     expect(output).toContain('NOT INSTALLED');
-    expect(output).toContain('Not connected');
+    expect(output).toContain('Not linked');
   });
 
   test('switches theme preference and shows the selected state', async () => {

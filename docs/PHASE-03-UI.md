@@ -9,12 +9,12 @@ capability that is not connected.
 
 ## Status
 
-**Implemented and locally verified. On-device gate pending the Phase 3 APK build.**
+**Complete. Device gate passed.**
 
 TypeScript, ESLint, Prettier, the Android production bundle, and the Jest suite all pass in Termux.
-The Phase 2 CI/device gate is now closed: the Phase 2 standalone APK built in CI, installed on the
-CPH2293, and launched. Phase 3 will be marked complete after this interface builds in CI, installs on
-the device, and renders on screen.
+CI run `48932104990` produced the standalone APK, it installed on the CPH2293, and the interface
+renders with working tabs, themes, and navigation. Installed hash:
+`19b0bd3475fabdde72b40313387b6bd501e05a709d8a6f351a840592dea8dd00`.
 
 ## Interface
 
@@ -114,8 +114,9 @@ preference follows the Android colour scheme; `light` and `dark` override it imm
 
 Raw evidence: [PHASE-03-VERIFICATION.txt](PHASE-03-VERIFICATION.txt).
 
-Not run yet: CI APK production for this phase and on-device touch interaction. These follow immediately
-after the Phase 3 commit.
+CI run `48932104990` built the debug and standalone release APKs, and the installed package hash
+matched the release artifact on the CPH2293. Raw results are in
+[PHASE-03-VERIFICATION.txt](PHASE-03-VERIFICATION.txt).
 
 ## Known limits
 

@@ -7,8 +7,8 @@ commands pass on the development device and, where relevant, in CI.
 | --- | --- | --- | --- |
 | 1 | Termux environment setup | Complete | `bash scripts/verify-env.sh` reports zero failures |
 | 2 | React Native project creation | Complete | Debug APK builds in CI and the shell launches on device |
-| 3 | JARVIS UI implementation | Implemented; device gate pending | Home, Chat, Models, Settings, About, and Privacy render in light and dark themes |
-| 4 | llama.cpp integration | Not started | Native library builds for arm64 and links into the app |
+| 3 | JARVIS UI implementation | Complete | Home, Chat, Models, Settings, About, and Privacy render in light and dark themes |
+| 4 | llama.cpp integration | Implemented; CI/device gate pending | Native library builds for arm64 and links into the app |
 | 5 | Local GGUF model loading | Not started | A quantized model loads from device storage and reports memory use |
 | 6 | Local chat and memory | Not started | Streaming chat works offline with persistent conversation history |
 | 7 | Voice assistant | Not started | STT, TTS, VAD, and continuous conversation work with permission handling |
@@ -57,12 +57,32 @@ Passed locally:
 - Metro production bundle
 - Renderer coverage for Home, Chat, Models, Settings, About, and Privacy
 
-Pending because the Phase 2 device gate is still open:
+Device gate passed:
 
-- Rendering the interface on the CPH2293 screen
-- Safe-area, font-scale, and keyboard behaviour on device
+- CI run `48932104990` succeeded for both jobs.
+- Standalone release APK `jarvis-0.2.0-phase3-standalone.apk` (18,562,836 bytes)
+  installed on the CPH2293. Installed hash matches:
+  `19b0bd3475fabdde72b40313387b6bd501e05a709d8a6f351a840592dea8dd00`.
+- Tabs, screens, and theming render on device.
+
+Release: https://github.com/SubhankarBiswash8899/jarvis/releases/tag/v0.2.0-phase3
 
 See [PHASE-03-UI.md](PHASE-03-UI.md) and [PHASE-03-VERIFICATION.txt](PHASE-03-VERIFICATION.txt).
+
+## Phase 4 verification detail
+
+Passed locally:
+
+- TypeScript, ESLint, and Prettier
+- Jest, 1 suite and 6 tests, with the engine absent and reported as `Not linked`
+- Metro production bundle
+
+Pending CI and device:
+
+- NDK build of `libjarvisllama.so` for arm64
+- APK install and the llama.cpp version appearing in Home/Models
+
+See [PHASE-04-ENGINE.md](PHASE-04-ENGINE.md) and [PHASE-04-VERIFICATION.txt](PHASE-04-VERIFICATION.txt).
 
 ## Rules applied to every phase
 
